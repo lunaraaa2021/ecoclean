@@ -1,0 +1,1364 @@
+/* ==========================================================================
+   1. VARIÁVEIS DE CORES E TEMAS
+   ========================================================================== */
+:root {
+    --green-neon: #8BCF2F;
+    --green-dark: #3A6B1E;
+    --blue-petroleum: #071C2C;
+    --blue-dark: #0E2A3D;
+    --white: #FFFFFF;
+    --gray-dark: #1A1A1A;
+    
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* ==========================================================================
+   2. CONFIGURAÇÕES GERAIS / RESET
+   ========================================================================== */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Inter', sans-serif; 
+    scroll-behavior: smooth; 
+}
+
+body { 
+    background-color: var(--blue-petroleum); 
+    color: var(--white); 
+    line-height: 1.6; 
+    overflow-x: hidden; 
+}
+
+/* Base Layout Helpers */
+.container { 
+    width: 90%; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+.section-padding { 
+    padding: 100px 0; 
+}
+
+.dark-bg { 
+    background-color: var(--blue-dark); 
+}
+
+.highlight { 
+    color: var(--green-neon); 
+}
+
+.section-title { 
+    text-align: center; 
+    font-size: 2.5rem; 
+    margin-bottom: 50px; 
+    font-weight: 800; 
+}
+
+/* Componentes Globais (Botões e Cards) */
+.btn-neon { 
+    background: var(--green-neon); 
+    color: var(--blue-petroleum); 
+    padding: 12px 28px; 
+    border-radius: 30px; 
+    font-weight: 600; 
+    text-transform: uppercase; 
+    text-decoration: none; 
+}
+
+.btn-outline { 
+    background: transparent; 
+    color: var(--green-neon); 
+    padding: 12px 28px; 
+    border-radius: 30px; 
+    border: 2px solid var(--green-neon); 
+    text-decoration: none; 
+}
+
+.glass-card { 
+    background: var(--glass-bg); 
+    backdrop-filter: blur(10px); 
+    border: 1px solid var(--glass-border); 
+    padding: 30px; 
+    border-radius: 16px; 
+}
+
+/* ==========================================================================
+   3. NAVEGAÇÃO (NAVBAR CORRIGIDA & UNIFICADA)
+   ========================================================================== */
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    padding: 22px 0;
+    background: transparent;
+    transition: .4s ease;
+}
+
+#navbar.scrolled {
+    padding: 12px 0;
+    background: rgba(7, 28, 44, .70);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+}
+
+.nav-container {
+    width: 92%;
+    max-width: 1500px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/*======================
+      LOGO
+=======================*/
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo img {
+    height: 110px;
+    width: auto;
+    object-fit: contain;
+    transition: .4s;
+}
+
+#navbar.scrolled .logo img {
+    height: 82px;
+}
+
+/*======================
+    MENU MOBILE TOGGLE
+=======================*/
+.menu-toggle {
+    display: none; /* Escondido no desktop */
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.menu-toggle:hover {
+    color: var(--green-neon, #8BCF2F);
+}
+
+/*======================
+      LINKS
+=======================*/
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    gap: 38px;
+    list-style: none;
+    margin: 0 50px;
+    padding: 16px 35px;
+    border-radius: 60px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.nav-links li {
+    list-style: none;
+}
+
+.nav-links a {
+    position: relative;
+    text-decoration: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    transition: .35s;
+}
+
+.nav-links a:hover {
+    color: var(--green-neon);
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background: var(--green-neon);
+    border-radius: 10px;
+    transition: .35s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/*======================
+      BOTÃO DESKTOP
+=======================*/
+.btn-navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    font-size: .95rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #5DA420, #8BCF2F);
+    box-shadow: 0 0 25px rgba(139, 207, 47, .35);
+    transition: .35s;
+}
+
+.btn-navbar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 45px rgba(139, 207, 47, .7);
+}
+
+/*=========================================
+     RESPONSIVIDADE (Telas até 1024px)
+===========================================*/
+@media (max-width: 1024px) {
+    .logo img {
+        height: 75px;
+    }
+    #navbar.scrolled .logo img {
+        height: 60px;
+    }
+
+    .menu-toggle {
+        display: block !important;
+    }
+
+    .btn-navbar {
+        display: none !important; /* Esconde o botão do menu lateral no mobile */
+    }
+
+    .nav-links {
+        display: flex !important; /* Garante o comportamento flexbox nativo para alinhar verticalmente */
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        padding: 35px 0;
+        gap: 25px;
+        border-radius: 0;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+        background: rgba(7, 28, 44, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+
+        /* Estado inicial: Escondido com transição suave */
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-15px);
+        transition: .4s ease-in-out;
+    }
+
+    /* CLASSE ATIVA CORRIGIDA: Agora força a exibição e interatividade ao clicar */
+    .nav-links.active {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: translateY(0) !important;
+    }
+    
+    .nav-links a::after {
+        bottom: -4px;
+    }
+}
+/*======================
+      MENU MOBILE
+=======================*/
+
+.menu-toggle{
+
+    display:none;
+
+    color:white;
+
+    font-size:1.8rem;
+
+    cursor:pointer;
+
+    margin-left:20px;
+
+}
+/* ==========================================================================
+   4. HERO SECTION (INTRODUÇÃO CENTRALIZADA COM BANNER PERFECT RESPONSIVE)
+   ========================================================================== */
+
+.hero {
+    height: 100vh; 
+    min-height: 600px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    
+    /* Ajustado: Opacidade reduzida de 0.85 para 0.45. O banner vai aparecer muito mais claro e nítido! */
+    background: linear-gradient(rgba(7, 28, 44, 0.45), rgba(7, 28, 44, 0.65)), 
+                url('./img/bannerprincipal.png') center/cover no-repeat; 
+    
+    position: relative; 
+    padding-top: 80px;
+    text-align: center; 
+    backface-visibility: hidden;
+} 
+.hero-content-wrapper { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; /* Mudado de space-between para center */
+    width: 100%;
+    z-index: 1; 
+}
+
+.hero-text { 
+    max-width: 800px; /* Define um limite agradável para a leitura em telas grandes */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hero h1 { 
+    font-size: 3.5rem; /* Ajustado levemente para não estourar em monitores normais */
+    font-weight: 800; 
+    margin-bottom: 25px; 
+    line-height: 1.2; 
+}
+
+.hero p { 
+    font-size: 1.25rem; 
+    margin: 0 auto 40px auto; /* Centraliza a caixa de texto e adiciona margem abaixo */
+    color: #e0e0e0; 
+    max-width: 600px; 
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center; /* Alinha os botões "Alugar" e "Conhecer" no centro do texto */
+}
+
+/* Ajuste Responsivo da Hero para Telas Menores e Celulares */
+@media (max-width: 768px) {
+    .hero {
+        height: 100vh; /* Mantém ocupando a tela cheia de forma imersiva também no mobile */
+        min-height: 520px;
+        padding: 100px 20px 40px 20px; /* Garante espaçamento confortável */
+        
+        /* Ajuste de Ouro para a Imagem de Fundo no Celular: */
+        /* Centraliza na largura e foca nos 30% superiores da imagem (onde costuma estar o rio/horizonte antes de cortar as laterais) */
+        background-position: center 30% !important;
+        background-attachment: scroll !important; /* Evita falhas de renderização comuns no Safari/Chrome do iOS e Android */
+    }
+    
+    .hero h1 {
+        font-size: 2.2rem; /* Diminui a fonte no celular para não quebrar feio */
+        line-height: 1.3;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+    
+    .hero-buttons {
+        flex-direction: column; /* Coloca um botão em cima do outro no celular */
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+    }
+    
+    .hero-buttons a {
+        width: 100%;
+        max-width: 280px; /* Faz o botão ocupar uma largura confortável para o clique do polegar */
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   5. QUEM SOMOS & IMPACTO
+   ========================================================================== */
+
+/* ===========================
+   CARDS QUEM SOMOS (5 EM UMA SÓ LINHA)
+=========================== */
+.grid-cards {
+    display: grid;
+    /* Ajustado para minmax 180px para forçar todos os 5 cards na mesma linha no desktop */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px; /* Reduzido levemente para encaixe perfeito nas colunas */
+    margin-top: 60px;
+    text-align: center;
+}
+
+.grid-cards .glass-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 35px 15px; /* Ajuste sutil no padding interno */
+    height: 100%;       /* Garante que todos fiquem com a mesma altura na linha */
+    transition: .35s ease;
+}
+
+.grid-cards .glass-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--green-neon);
+    box-shadow: 0 15px 35px rgba(139, 207, 47, .15);
+}
+
+.grid-cards .icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    height: 60px;
+}
+
+.grid-cards .icon img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+
+/* ===========================
+   IMPACTO AMBIENTAL (CORREÇÃO DE NÚMEROS E LARGURA)
+=========================== */
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+    
+    /* Adicione esta linha: Garante um excelente espaçamento abaixo do último card antes da próxima seção */
+    margin-bottom: 40px; 
+}
+
+/* CARD */
+.impact-item {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 45px 25px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, .04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, .08);
+    transition: .35s ease;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* BRILHO ANIMADO */
+.impact-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, .18),
+        transparent
+    );
+    transition: .8s;
+}
+
+.impact-item:hover::before {
+    left: 170%;
+}
+
+/* HOVER */
+.impact-item:hover {
+    transform: translateY(-10px) scale(1.03);
+    border-color: var(--green-neon);
+    box-shadow: 0 20px 45px rgba(139, 207, 47, .18);
+}
+
+/* CLIQUE */
+.impact-item:active {
+    transform: scale(.96);
+    transition: .15s;
+}
+
+/* ÍCONES */
+.impact-item i {
+    font-size: 42px;
+    color: var(--green-neon);
+    margin-bottom: 20px;
+}
+
+/* CONTADORES (AJUSTADOS PARA NÃO VAZAR) */
+.counter {
+    width: 100%;
+    font-size: 2.2rem; /* Ajustado milimetricamente para estabilidade visual */
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    
+    /* Travas de segurança para responsividade extrema em celulares pequenos */
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+/* TEXTO */
+.impact-item p {
+    color: #d6d6d6;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 210px;
+}
+
+
+/* ===========================
+   RESPONSIVO ORGANIZADO
+=========================== */
+@media(max-width: 1100px) {
+    /* Faz os 5 cards do quem somos quebrarem elegantemente em telas médias */
+    .grid-cards {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+    }
+}
+
+@media(max-width: 992px) {
+    .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 768px) {
+    /* Organização de colunas para celular padrão */
+    .impact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 480px) {
+    .grid-cards {
+        grid-template-columns: 1fr;
+    }
+}
+    .impact-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .impact-item{
+
+        padding:40px 20px;
+
+    }
+
+    .counter{
+
+        font-size:2.1rem;
+
+    }
+
+    .impact-item i{
+
+        font-size:36px;
+
+    }
+
+
+/* ==========================================================================
+   6. TECNOLOGIA E PRODUTOS
+   ========================================================================== */
+.tech-layout, 
+.product-showcase { 
+    display: flex; 
+    gap: 50px; 
+    align-items: center; 
+}
+
+.product-showcase.reverse { 
+    flex-direction: row-reverse; 
+    margin-top: 50px; 
+}
+
+/* Card que contém a imagem do robô - Ajustado para diminuir */
+.tech-3d-render { 
+    max-width: 400px;    /* Define um limite máximo de largura para o card não ficar gigante */
+    width: 100%;         /* Permite que ele diminua em telas menores */
+    padding: 10px;       /* Pequena margem interna para respiro da imagem */
+    overflow: hidden;    /* Mantém o visual do glass-card arredondado */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilização da imagem do robô */
+.tech-3d-render .tech-image {
+    width: 100%;
+    height: auto;        /* Faz a altura se adaptar proporcionalmente à largura, sem distorcer ou cortar */
+    border-radius: 8px;  /* Deixa os cantos da imagem levemente arredondados acompanhando o card */
+    display: block;
+}
+
+.product-img { 
+    flex: 1; 
+    height: 350px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+}
+
+.tech-features, 
+.product-info { 
+    flex: 1; 
+}
+
+.feature-item { 
+    background: var(--glass-bg); 
+    padding: 15px 20px; 
+    border-radius: 8px; 
+    margin-bottom: 10px; 
+    border: 1px solid var(--glass-border); 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+
+.feature-item i { 
+    color: var(--green-neon); 
+}
+
+.spec-list { 
+    list-style: none; 
+    margin: 20px 0; 
+}
+
+.spec-list li { 
+    margin-bottom: 10px; 
+    color: #ddd; 
+}
+
+
+/* ==========================================================================
+   8. ANTES E DEPOIS (SLIDER)
+   ========================================================================== */
+.slider-container { 
+    position: relative; 
+    height: 400px; 
+    overflow: hidden; 
+    border-radius: 15px; 
+}
+
+.img-background, 
+.img-foreground { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 2rem; 
+    font-weight: bold; 
+}
+
+.img-background { 
+    background: url('https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover; 
+    color: rgba(255,255,255,0.5); 
+}
+
+.img-foreground { 
+    background: url('https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover; 
+    width: 50%; 
+    border-right: 4px solid var(--green-neon); 
+    overflow: hidden; 
+    white-space: nowrap; 
+    text-shadow: 2px 2px 4px #000; 
+}
+
+.slider { 
+    position: absolute; 
+    inset: 0; 
+    width: 100%; 
+    height: 100%; 
+    opacity: 0; 
+    cursor: ew-resize; 
+}
+
+/* ==========================================================================
+   7. SEÇÃO DE PLANOS (PREMIUM ENTERPRISE - DOIS BLOCOS ASSIMÉTRICOS)
+   ========================================================================== */
+.plan-enterprise-wrapper {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Coluna da Oferta */
+.plan-offer-side {
+    flex: 0 0 48%;
+    max-width: 48%;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.plan-tagline {
+    color: var(--green-neon);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.plan-offer-description {
+    font-size: 1.1rem;
+    color: #a4b8c4;
+    line-height: 1.65;
+    margin-bottom: 30px;
+}
+
+/* Bloco Isolado do Preço */
+.plan-price-block {
+    padding: 30px;
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.price-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #7b93a2;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.plan-price-block .price {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.price-note {
+    font-size: 0.8rem;
+    color: #627d93;
+}
+
+/* Badges de Confiança */
+.plan-trust-badges {
+    display: flex;
+    gap: 25px;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 25px;
+}
+
+.trust-badge-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #a4b8c4;
+    font-size: 0.85rem;
+}
+
+.trust-badge-item i {
+    color: var(--green-neon);
+    font-size: 1.1rem;
+}
+
+/* Coluna da Direita (Recursos Inclusos) */
+.plan-features-side {
+    flex: 0 0 48%;
+    max-width: 48%;
+    padding: 45px;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: var(--glass-shadow);
+}
+
+.features-side-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 35px;
+    color: var(--white);
+}
+
+.features-enterprise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.feature-entregavel {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.feature-entregavel i {
+    color: var(--green-neon);
+    font-size: 1.3rem;
+    margin-top: 2px;
+}
+
+.feature-entregavel h5 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+}
+
+.feature-entregavel p {
+    font-size: 0.9rem;
+    color: #8fa4b1;
+    line-height: 1.5;
+}
+/* ==========================================================================
+   10. GALERIA DE FOTOS
+   ========================================================================== */
+.gallery-filters { 
+    display: flex; 
+    justify-content: center; 
+    gap: 15px; 
+    margin-bottom: 30px; 
+    flex-wrap: wrap; 
+}
+
+.filter-btn { 
+    background: transparent; 
+    color: var(--white); 
+    border: 1px solid var(--glass-border); 
+    padding: 8px 20px; 
+    border-radius: 20px; 
+    transition: all 0.3s; 
+}
+
+.filter-btn.active, 
+.filter-btn:hover { 
+    background: var(--green-neon); 
+    color: var(--blue-petroleum); 
+    border-color: var(--green-neon); 
+}
+
+.gallery-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 20px; 
+}
+
+.gallery-item { 
+    height: 200px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-weight: bold; 
+    background: rgba(255,255,255,0.05); 
+}
+
+/* ==========================================================================
+   11. CONTATO & FOOTER
+   ========================================================================== */
+.contact-layout { 
+    display: flex; 
+    gap: 50px; 
+    flex-wrap: wrap; 
+}
+
+.contact-form { 
+    flex: 1.5; 
+}
+
+.contact-info { 
+    flex: 1; 
+}
+
+form input, 
+form textarea { 
+    width: 100%; 
+    padding: 15px; 
+    margin-bottom: 15px; 
+    background: rgba(0,0,0,0.2); 
+    border: 1px solid var(--glass-border); 
+    color: white; 
+    border-radius: 8px; 
+    outline: none; 
+}
+
+form input:focus, 
+form textarea:focus { 
+    border-color: var(--green-neon); 
+}
+
+footer { 
+    background: var(--gray-dark); 
+    padding: 50px 0 20px; 
+    border-top: 1px solid var(--glass-border); 
+}
+
+.footer-content { 
+    display: flex; 
+    justify-content: space-between; 
+    flex-wrap: wrap; 
+    gap: 30px; 
+    margin-bottom: 40px; 
+}
+
+.footer-links a, 
+.footer-social a { 
+    display: block; 
+    color: #ccc; 
+    margin-bottom: 10px; 
+    transition: color 0.3s; 
+}
+
+.footer-links a:hover, 
+.footer-social a:hover { 
+    color: var(--green-neon); 
+}
+
+.footer-social { 
+    display: flex; 
+    gap: 15px; 
+}
+
+.footer-social a { 
+    font-size: 1.5rem; 
+}
+
+.footer-bottom { 
+    text-align: center; 
+    border-top: 1px solid var(--glass-border); 
+    padding-top: 20px; 
+    font-size: 0.9rem; 
+    color: #888; 
+}
+
+.footer-bottom a { 
+    color: var(--green-neon); 
+}
+
+/* ==========================================================================
+   12. ELEMENTOS COMPLEMENTARES (MODAL & ANIMAÇÕES)
+   ========================================================================== */
+.modal { 
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.8); 
+    backdrop-filter: blur(5px); 
+    justify-content: center; 
+    align-items: center; 
+}
+
+.modal-content { 
+    width: 90%; 
+    max-width: 600px; 
+    position: relative; 
+    animation: slideIn 0.3s ease-out; 
+}
+
+.close-modal { 
+    position: absolute; 
+    right: 20px; 
+    top: 15px; 
+    font-size: 28px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    color: #aaa; 
+}
+
+.close-modal:hover { 
+    color: white; 
+}
+
+.input-group { 
+    display: flex; 
+    gap: 15px; 
+}
+
+/* CORREÇÃO DO PIX: Alinhamento vertical perfeito */
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.payment-methods label { 
+    background: rgba(0, 0, 0, 0.2); 
+    padding: 12px 15px; 
+    border-radius: 8px; 
+    border: 1px solid var(--glass-border); 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center;       /* Centraliza o rádio, emoji e texto na mesma linha */
+    justify-content: flex-start;
+    gap: 10px; 
+    font-size: 0.95rem;
+    transition: 0.2s ease;
+}
+
+/* Reset de margens padrão dos navegadores que desalinham o rádio */
+.payment-methods label input[type="radio"] {
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0; /* Impede a bolinha de amassar em telas menores */
+    accent-color: var(--green-neon);
+}
+
+.payment-methods label:hover {
+    border-color: var(--green-neon);
+    background: rgba(139, 207, 47, 0.05);
+}
+@keyframes slideIn { 
+    from { transform: translateY(-50px); opacity: 0; } 
+    to { transform: translateY(0); opacity: 1; } 
+}
+
+/* ==========================================================================
+   6. SEÇÃO DO APLICATIVO (PREMIUM HERO BANNER - ESTILO BANNER APPLE)
+   ========================================================================== */
+#aplicativo {
+    position: relative;
+    width: 100%;
+    height: 95vh; /* Ocupa entre 95vh e 100vh da tela */
+    min-height: 750px;
+    background-image: url('./img/banner2appp.png'); /* Imagem direto no CSS */
+    background-size: cover; /* Preenche completamente toda a section */
+    background-position: center center; /* Centralizado perfeitamente */
+    background-repeat: no-repeat; /* Nunca repete */
+    display: flex;
+    align-items: center; /* Conteúdo centralizado verticalmente */
+    justify-content: center;
+    overflow: hidden; /* Evita quebras de página */
+}
+
+/* Gradiente escuro sobre a imagem para garantir leitura perfeita do texto */
+.app-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(7, 28, 44, 0.95) 0%, rgba(7, 28, 44, 0.8) 45%, rgba(7, 28, 44, 0.1) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Container principal - Travado em max 1400px e padding lateral de 7% */
+.app-hero-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Deixa bastante espaço entre texto e celular */
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    max-height: 100%; /* Conteúdo nunca ultrapassa a altura da imagem */
+}
+
+/* Bloco do texto ocupando aproximadamente 45% */
+.app-hero-text {
+    flex: 0 0 45%;
+    max-width: 45%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.app-premium-tagline {
+    color: var(--green-neon);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.app-premium-title {
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+}
+
+.app-premium-description {
+    font-size: 1.15rem;
+    color: #a4b8c4;
+    line-height: 1.65;
+    margin-bottom: 40px;
+}
+
+/* Grid de Especificações minimalistas */
+.app-specs-grid {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 45px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 30px;
+}
+
+.app-spec-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.spec-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.spec-label {
+    font-size: 0.8rem;
+    color: #7b93a2;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Botões Oficiais das Lojas */
+.app-action-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.btn-store-premium {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 12px 24px;
+    border-radius: 12px;
+    color: var(--white);
+    text-decoration: none;
+    transition: transform 0.3s cubic-bezier(0.2, 1, 0.2, 1), border-color 0.3s, box-shadow 0.3s;
+}
+
+.btn-store-premium i {
+    font-size: 1.8rem;
+}
+
+.btn-store-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.btn-store-text small {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: #888;
+    letter-spacing: 0.5px;
+}
+
+.btn-store-text span {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.btn-store-premium:hover {
+    border-color: var(--green-neon);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(139, 207, 47, 0.15);
+}
+
+/* Espaçador invisível de 40% para preservar o celular impresso no fundo CSS */
+.app-hero-spacer {
+    flex: 0 0 40%;
+    max-width: 40%;
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   13. MEDIA QUERIES (RESPONSIVIDADE COMPLETA, UNIFICADA E SEM CONFLITOS)
+   ========================================================================== */
+
+/* Telas até 1100px */
+@media (max-width: 1100px) {
+    .grid-cards {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+    }
+}
+
+/* Telas até 1024px (Tablets e celulares - Layout vira Coluna Completa) */
+@media (max-width: 1024px) {
+    .logo img { height: 75px; }
+    #navbar.scrolled .logo img { height: 60px; }
+    .menu-toggle { display: block !important; }
+    .btn-navbar { display: none !important; }
+
+
+    .plan-enterprise-wrapper {
+        flex-direction: column;
+        gap: 50px;
+    }
+    .plan-offer-side, .plan-features-side {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .plan-offer-side {
+        align-items: center;
+        text-align: center;
+    }
+    .plan-trust-badges {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: flex !important;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; width: 100%; margin: 0;
+        padding: 30px 0; text-align: center; gap: 20px;
+        background: rgba(7, 28, 44, 0.98);
+        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        opacity: 0; pointer-events: none;
+        transform: translateY(-15px); transition: .4s ease-in-out;
+    }
+    
+    .nav-links.active { 
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: translateY(0) !important;
+    }
+    
+    .nav-links a::after { bottom: -4px; }
+
+    /* Adaptação do App no mobile: vira coluna e escurece o fundo para manter elegância */
+    #aplicativo {
+        height: auto;
+        min-height: auto;
+        padding: 100px 0;
+        background-position: center right 35%; /* Move sutilmente o fundo para manter o celular visível */
+        background-attachment: scroll;
+    }
+
+    /* Overlay escuro intensificado para o mobile, já que o celular de fundo ficará sob o texto */
+    .app-hero-overlay {
+        background: rgba(7, 28, 44, 0.88);
+    }
+
+    .app-hero-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 50px;
+    }
+
+    .app-hero-text {
+        flex: 0 0 100%;
+        max-width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .app-premium-title {
+        font-size: 2.6rem;
+    }
+
+    .app-specs-grid {
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .app-hero-spacer {
+        display: none; /* Oculta o espaçador no mobile para compactar o layout vertical */
+    }
+}
+
+/* Telas até 992px */
+@media (max-width: 992px) {
+    .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Telas até 768px */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .section-title { font-size: 2rem; }
+    .contact-wrapper { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: 1fr; }
+}
+
+/* Telas até 480px (Smartphones Compactos) */
+@media (max-width: 480px) {
+    .grid-cards { grid-template-columns: 1fr; }
+    
+    .app-premium-title { font-size: 2rem; }
+
+    /* Empilha os botões das lojas em telas muito estreitas para não esmagá-los */
+    .app-action-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .btn-store-premium {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .plan-price-block .price {
+        font-size: 2.6rem;
+    }
+    .plan-features-side {
+        padding: 25px;
+    }
+    .plan-trust-badges {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
